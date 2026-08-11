@@ -1,6 +1,9 @@
 package health.lifestyle.my.health_lifestyle.model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -36,13 +39,25 @@ public class Period {
 	private int cycleLength;
 	
 	@Column (name = "startDate")
+    @JsonFormat(pattern = "yyyy-MM-dd")
 	private LocalDate startDate;
 	
 	@Column (name = "endDate")
+    @JsonFormat(pattern = "yyyy-MM-dd")
 	private LocalDate endDate;
 	
 	@Column (name = "ovulationDate")
+    @JsonFormat(pattern = "yyyy-MM-dd")
 	private LocalDate ovulationDate;
+	
+	
+	@Column (name = "predictionDate")
+    @JsonFormat(pattern = "yyyy-MM-dd")
+	private LocalDate predictionDate;
+	
+	@Column(name = "modifiedDate", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")
+	@JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+	private LocalDateTime modifiedDate;
 	
 	@ManyToOne
 	@JoinColumn (name = "userID")
@@ -99,6 +114,22 @@ public class Period {
 		this.ovulationDate = ovulationDate;
 	}
 	
+	public LocalDate getPredictionDate() {
+		return predictionDate;
+	}
+
+	public void setPredictionDate(LocalDate predictionDate) {
+		this.predictionDate = predictionDate;
+	}
+
+	public LocalDateTime getModifiedDate() {
+		return modifiedDate;
+	}
+
+	public void setModifiedDate(LocalDateTime modifiedDate) {
+		this.modifiedDate = modifiedDate;
+	}
+
 	public User getUser() {
 		return user;
 	}

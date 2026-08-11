@@ -2,6 +2,7 @@ package health.lifestyle.my.health_lifestyle.model;
 
 import java.time.LocalDate;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.persistence.Column;
@@ -44,6 +45,7 @@ public class User {
 	private String password;
 	
 	@Column (name = "birthOfDate")
+	@JsonFormat(pattern = "yyyy-MM-dd")
 	private LocalDate birthOfDate;
 	
 	@ManyToOne

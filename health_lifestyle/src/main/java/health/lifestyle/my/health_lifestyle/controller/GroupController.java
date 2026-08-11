@@ -121,4 +121,43 @@ public class GroupController {
         }
     }
     
+    @DeleteMapping("/{groupId}")
+    public ResponseEntity<?> deleteGroupById(@PathVariable Integer groupId) {
+        try {
+            Optional<Group> group = groupRepository.findById(groupId);
+            if (group.isPresent()) {
+                groupRepository.delete(group.get());
+                return ResponseEntity.ok().body("Group with ID " + groupId + " deleted successfully");
+            } else {
+                return new ResponseEntity<>("Group not found", HttpStatus.NOT_FOUND);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error deleting group: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * Check if a group name already exists
+     * @param requestData
+     * @return
+     */
+    @PostMapping("/check")
+    public ResponseEntity<?> checkGroupName(@RequestBody Map<String, Object> requestData) {
+        try {
+            String groupName = (String) requestData.get("name");
+            Optional<Group> existingGroup = groupRepository.findByName(groupName);
+
+            if (existingGroup.isPresent()) {
+                return new ResponseEntity<>(Map.of("exists", true), HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(Map.of("exists", false), HttpStatus.OK);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error checking group name: " + e.getMessage());
+        }
+    }
 }

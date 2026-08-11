@@ -1,6 +1,9 @@
 package health.lifestyle.my.health_lifestyle.model;
 
 import java.time.LocalDateTime;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -23,6 +26,7 @@ public class Message {
     private String context;
     
     @Column(name = "dateTime")
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSSSS")
     private LocalDateTime dateTime;
     
     @Column(name = "type")
